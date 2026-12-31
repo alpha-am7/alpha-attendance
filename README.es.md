@@ -2,15 +2,13 @@
 
 🇬🇧 [Read in English](README.md)
 
-Aplicación de escritorio para control de asistencia con reconocimiento facial local, diseñada como parte de la suite **Alpha Solutions** para registrar entradas, salidas y retardos de forma rápida, auditable y sin depender de la nube.
+Aplicación de escritorio local para control de asistencia, desarrollada dentro de **Alpha Solutions** para registrar entradas, salidas e incidencias sin depender de la nube.
 
 ![Modo kiosco](img/kiosco.png)
 
-## Qué problema resuelve
+## Panorama general
 
-Llevar el control de asistencia en papel, hojas sueltas o con checadores genéricos facilita errores de captura, olvidos de salida y falta de trazabilidad cuando hay que corregir un registro.
-
-Alpha Attendance centraliza el marcaje y la administración en una aplicación local: el empleado marca frente al kiosco en segundos y el administrador gestiona horarios, consentimientos, incidencias y reportes desde un solo panel.
+Pensada para sustituir hojas manuales o checadores básicos con un flujo de kiosco y un panel administrativo para horarios, consentimientos y trazabilidad.
 
 ## Capturas
 
@@ -22,43 +20,30 @@ Alpha Attendance centraliza el marcaje y la administración en una aplicación l
 | --- | --- |
 | ![Empleados](img/empleados.png) | ![Enrolamiento](img/enrolamiento.png) |
 
-*Las capturas usan datos de ejemplo.*
+*Solo datos de ejemplo o sintéticos.*
 
-## Funciones
+## Capacidades
 
-- **Modo kiosco sin sesión:** detección y reconocimiento facial local con confirmación rápida y anti-rebote.
-- **Gestión de empleados y horarios:** bloques de jornada, tolerancias configurables y control de altas/bajas.
-- **Consentimiento y enrolamiento:** registro de consentimiento firmado antes de capturar muestras faciales (3 a 5 capturas).
-- **Control de incidencias:** detección de retardos, salidas pendientes de revisión y ajustes manuales con motivo obligatorio.
-- **Acceso por roles:** cuentas de administrador y operador con sesión por inactividad y bitácora de auditoría de solo inserción (`audit_log`).
-- **Privacidad local:** las fotos no se guardan y los embeddings faciales se almacenan cifrados con AES-256-GCM usando la llave protegida por el sistema operativo.
+- **Flujo de kiosco:** detección local y confirmación con enfriamiento y separación entre operador y administrador.
+- **Personal y horarios:** bloques de turno, tolerancias y estados activo/inactivo.
+- **Registro de consentimiento:** verificación de consentimiento firmado antes del enrolamiento biométrico.
+- **Incidencias y reportes:** retardos, salidas pendientes, ajustes manuales con motivo y exportación a CSV.
+- **Controles de seguridad:** acceso por roles, cierre por inactividad, bitácora de solo inserción y almacenamiento local cifrado.
 
-## Cómo está hecha
+## Arquitectura (alto nivel)
 
-Aplicación de escritorio construida con **Electron** y **SQLite**, apoyada por un worker local en **Python** con modelos de **OpenCV Zoo** (YuNet y SFace) que se ejecutan completamente en el equipo.
+- **Entorno e interfaz:** Electron + Node.js
+- **Almacenamiento:** SQLite con plantillas biométricas cifradas
+- **Worker local:** Python + OpenCV Zoo (YuNet / SFace)
+- **Sistema objetivo:** Windows (x64)
 
-| Capa | Tecnología |
-| --- | --- |
-| Aplicación de escritorio | Electron |
-| Lógica e interfaz | JavaScript (Node.js) |
-| Base de datos | SQLite |
-| Motor biométrico (worker local) | Python + OpenCV Zoo (YuNet / SFace) |
-| Plataforma | Windows / Linux |
+## Estado actual y hoja de ruta
 
-## Estado y próximos pasos
+- **Versión actual:** `0.7.0` — compilación interna endurecida (lista para piloto bajo despliegue supervisado).
+- **Siguientes hitos:** empaquetado NSIS firmado con integridad ASAR, ampliación de pruebas contra suplantación, verificación de respaldo y restauración en el equipo destino y revisión de cumplimiento LFPDPPP / LFT-STPS.
 
-Versión actual: **Prototipo funcional (MVP técnico)**. Pruebas automatizadas en verde (`npm test`: 30/30, `npm run test:python`: 4/4) y recorrido completo con cámara simulada sin tráfico externo.
+## Alcance del repositorio y licenciamiento
 
-Lo que sigue:
+Software comercial propietario de **Alpha Solutions**. Este repositorio publica únicamente documentación y vistas previas de interfaz; no incluye código fuente, binarios, bases de datos ni llaves.
 
-- Respaldo y restauración cifrada de la base de datos.
-- Prueba de vida / anti-spoofing para evitar suplantación con fotografías.
-- Validación legal (LFPDPPP y LFT/STPS) antes de despliegue en producción.
-
-## Sobre el código
-
-El código fuente y los archivos de base de datos se mantienen privados porque se trata de una herramienta comercial en desarrollo dentro de **Alpha Solutions**. Este repositorio documenta su arquitectura, alcance y estado actual.
-
----
-
-Autor: Alan Moisés Alfaro Muñoz · [GitHub](https://github.com/alpha-am7)
+Autor: Alan Moisés Alfaro Muñoz · [Portafolio](https://alpha-am7.github.io) · [GitHub](https://github.com/alpha-am7) · [LinkedIn](https://www.linkedin.com/in/moises-alfaro-dev/)
