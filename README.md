@@ -2,15 +2,13 @@
 
 🇲🇽 [Leer en español](README.es.md)
 
-A desktop application for local facial-recognition attendance tracking, built as part of the **Alpha Solutions** suite to record check-ins, check-outs, and late arrivals quickly, reliably, and without relying on the cloud.
+Local desktop attendance application built within **Alpha Solutions** to register check-ins, check-outs, and exceptions without cloud dependency.
 
 ![Kiosk mode](img/kiosco.png)
 
-## What problem it solves
+## Overview
 
-Tracking attendance on paper, loose spreadsheets, or basic time clocks makes entry errors, missed check-outs, and unlogged edits hard to catch and harder to audit.
-
-Alpha Attendance brings check-in and administration into one local desktop app: employees clock in at the kiosk in seconds, while administrators manage schedules, consent records, exceptions, and history from a single panel.
+Designed to replace manual sheets and basic clocks with a kiosk-first check-in flow and an administrative panel for schedules, consent tracking, and auditability.
 
 ## Screenshots
 
@@ -22,43 +20,30 @@ Alpha Attendance brings check-in and administration into one local desktop app: 
 | --- | --- |
 | ![Employees](img/empleados.png) | ![Enrollment](img/enrolamiento.png) |
 
-*Screenshots use sample data.*
+*Sample/synthetic data only.*
 
-## Features
+## Capabilities
 
-- **Sessionless kiosk mode:** local face detection and recognition with quick confirmation and debounce logic.
-- **Employees & schedules:** shift blocks, configurable grace periods, and active/inactive lifecycle management.
-- **Consent & enrollment:** signed consent required before capturing face samples (3 to 5 captures).
-- **Exception handling:** late-arrival tracking, missed check-out review queue, and manual adjustments requiring a documented reason.
-- **Role-based access:** administrator and operator roles with idle session timeout and an append-only audit log (`audit_log`).
-- **Local privacy:** raw photos are never saved; facial embeddings are stored encrypted with AES-256-GCM using an OS-protected key.
+- **Kiosk flow:** local detection and confirmation with cooldowns and operator/admin separation.
+- **Workforce & schedules:** shift blocks, grace periods, and active/inactive status.
+- **Consent records:** signed consent checkpoint prior to biometric enrollment.
+- **Exceptions & reporting:** late arrivals, open check-outs, manual adjustments with reason, and CSV export.
+- **Security controls:** role-based access, session timeout, append-only audit log, and encrypted local storage.
 
-## How it is built
+## Architecture (high level)
 
-Desktop application built with **Electron** and **SQLite**, backed by a local **Python** worker running **OpenCV Zoo** models (YuNet and SFace) completely offline.
+- **Shell & UI:** Electron + Node.js
+- **Storage:** SQLite with encrypted biometric templates
+- **Local worker:** Python + OpenCV Zoo (YuNet / SFace)
+- **Target OS:** Windows (x64)
 
-| Layer | Technology |
-| --- | --- |
-| Desktop application | Electron |
-| Logic & UI | JavaScript (Node.js) |
-| Database | SQLite |
-| Biometric engine (local worker) | Python + OpenCV Zoo (YuNet / SFace) |
-| Platform | Windows / Linux |
+## Current status & roadmap
 
-## Status & next steps
+- **Current build:** `0.7.0` — hardened internal release (pilot-ready under supervised deployment).
+- **Upcoming milestones:** signed NSIS packaging with ASAR integrity, expanded anti-spoofing evaluation, backup/restore verification in target environments, and LFPDPPP / LFT-STPS compliance review.
 
-Current version: **Functional prototype (technical MVP)**. Automated tests passing (`npm test`: 30/30, `npm run test:python`: 4/4) with full simulated-camera verification and zero external network traffic.
+## Repository scope & licensing
 
-What is next:
+Proprietary commercial software by **Alpha Solutions**. This repository publishes documentation and UI previews only—source code, binaries, databases, and keys are not included.
 
-- Encrypted database backup and restore.
-- Liveness / anti-spoofing checks to prevent photo spoofing.
-- Legal compliance review (LFPDPPP and LFT/STPS) prior to production rollout.
-
-## About the code
-
-Source code and database files remain private as this is a commercial tool under active development within **Alpha Solutions**. This repository documents its architecture, capabilities, and current status.
-
----
-
-Author: Alan Moisés Alfaro Muñoz · [GitHub](https://github.com/alpha-am7)
+Author: Alan Moisés Alfaro Muñoz · [Portfolio](https://alpha-am7.github.io) · [GitHub](https://github.com/alpha-am7) · [LinkedIn](https://www.linkedin.com/in/moises-alfaro-dev/)
